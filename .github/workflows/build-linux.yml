@@ -1,0 +1,58 @@
+name: Build for VPS
+
+# Builds the self-hosted (standalone) Next.js server on Linux, the same OS as the VPS, so the
+# native image-processing files (sharp) match. Download the artifact and upload it to the server.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build (standalone)
+        run: npm run build
+        env:
+          BUILD_STANDALONE: "1"
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Assemble deploy folder
+        run: |
+          mkdir -p deploy/.next
+          cp -r .next/standalone/. deploy/
+          cp -r .next/static deploy/.next/static
+          cp -r public deploy/public
+
+      - name: Smoke test
+        run: |
+          cd deploy
+          PORT=3100 HOSTNAME=127.0.0.1 node server.js &
+          sleep 5
+          for path in / /maps /projects/union-town-lahore "/_next/image?url=%2Funion-town-hero.jpg&w=1080&q=75"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:3100$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
+
+      - name: Package
+        run: tar -czf uh-website-linux.tar.gz -C deploy .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uh-website-linux
+          path: uh-website-linux.tar.gz
+          retention-days: 14
