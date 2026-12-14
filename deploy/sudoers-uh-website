@@ -1,0 +1,3 @@
+# Install with: sudo visudo -f /etc/sudoers.d/uh-website   (replace YOUR_SITE_USER)
+# Lets the deploy user restart ONLY this one service, without a password - nothing else.
+YOUR_SITE_USER ALL=(root) NOPASSWD: /usr/bin/systemctl restart uh-website

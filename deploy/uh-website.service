@@ -1,0 +1,39 @@
+# Install as /etc/systemd/system/uh-website.service  (then: systemctl daemon-reload && systemctl enable --now uh-website)
+# Replace YOUR_SITE_USER with the user that owns /home/universalholdingspk.com (not root).
+[Unit]
+Description=Universal Holdings website (Next.js)
+After=network.target
+
+[Service]
+User=YOUR_SITE_USER
+Group=YOUR_SITE_USER
+WorkingDirectory=/home/universalholdingspk.com/current
+Environment=NODE_ENV=production
+Environment=PORT=3100
+Environment=HOSTNAME=127.0.0.1
+Environment=NEXT_TELEMETRY_DISABLED=1
+# Cap Node's heap well under the hard limit below.
+Environment=NODE_OPTIONS=--max-old-space-size=300
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+
+# Keep this site from starving the other systems on the server.
+MemoryHigh=450M
+MemoryMax=600M
+CPUQuota=60%
+Nice=5
+TasksMax=200
+
+# Lock it down.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/universalholdingspk.com/releases
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

@@ -10,6 +10,19 @@ export interface MapData {
 const FETCH_TIMEOUT_MS = 8000;
 const MAX_ATTEMPTS = 3;
 
+// Server actions are public endpoints: anyone can call this one with any string. Without a check,
+// the server would fetch whatever address it was given (including localhost and internal services).
+const ALLOWED_MAP_HOSTS = new Set(["ilaaqa.com", "www.ilaaqa.com"]);
+
+function isAllowedMapUrl(value: string): boolean {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" && ALLOWED_MAP_HOSTS.has(url.hostname) && url.pathname.startsWith("/maps/");
+    } catch {
+        return false;
+    }
+}
+
 async function fetchHtmlWithRetry(mapUrl: string): Promise<string | null> {
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
         const controller = new AbortController();
@@ -41,6 +54,8 @@ async function fetchHtmlWithRetry(mapUrl: string): Promise<string | null> {
 }
 
 export async function fetchTileUrl(mapUrl: string): Promise<MapData | null> {
+    if (!isAllowedMapUrl(mapUrl)) return null;
+
     try {
         const html = await fetchHtmlWithRetry(mapUrl);
         if (!html) return null;
