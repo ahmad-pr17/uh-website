@@ -56,3 +56,36 @@ jobs:
           name: uh-website-linux
           path: uh-website-linux.tar.gz
           retention-days: 14
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: production
+    concurrency: deploy
+    timeout-minutes: 10
+    env:
+      DEPLOY_PATH: /var/www/html/universalholdingspk.com
+      SERVICE: uh-website
+      APP_PORT: "3100"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: uh-website-linux
+
+      - name: Set up SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Upload and release (auto-rollback on failed health check)
+        run: |
+          REL="$(date +%Y%m%d-%H%M%S)"
+          T="${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}"
+          P="${{ secrets.SSH_PORT }}"
+          scp -P "$P" uh-website-linux.tar.gz "$T:$DEPLOY_PATH/incoming/$REL.tar.gz"
+          ssh -p "$P" "$T" "DEPLOY_PATH='$DEPLOY_PATH' SERVICE='$SERVICE' APP_PORT='$APP_PORT' bash -s -- '$REL'" < deploy/remote-release.sh

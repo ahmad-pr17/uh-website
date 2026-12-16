@@ -1,6 +1,6 @@
 # Deploying to the Hostinger VPS
 
-Site folder on the server: `/home/universalholdingspk.com`
+Site folder on the server: `/var/www/html/universalholdingspk.com`
 Every `YOUR_...` value is a placeholder: fill it in locally, never commit it.
 
 ## How it works (and why it is light on the server)
@@ -11,7 +11,7 @@ Every `YOUR_...` value is a placeholder: fill it in locally, never commit it.
 - Each deploy goes into its own folder (`releases/<time>`). If the new one doesn't answer, the script **switches back automatically**. The last 3 releases are kept for manual rollback.
 
 ```
-/home/universalholdingspk.com/
+/var/www/html/universalholdingspk.com/
   current  ->  releases/20261214-101500     (symlink, switched atomically)
   releases/  (last 3)
   incoming/  (uploaded archive, removed after unpacking)
@@ -36,16 +36,16 @@ ls -la /home
 systemctl list-units --type=service --state=running | head -40
 ```
 
-**Panels:** a path like `/home/universalholdingspk.com` is typical of CyberPanel (OpenLiteSpeed) and similar panels. If a panel owns ports 80/443, do **not** install a second web server beside it. Skip `nginx-*.conf` and instead create the site in the panel and add a proxy to `http://127.0.0.1:3100` (the cache and `/vtour/` rules can be translated). Tell me which panel it is and I'll adapt the config.
+**Panels:** a path like `/var/www/html/universalholdingspk.com` is typical of CyberPanel (OpenLiteSpeed) and similar panels. If a panel owns ports 80/443, do **not** install a second web server beside it. Skip `nginx-*.conf` and instead create the site in the panel and add a proxy to `http://127.0.0.1:3100` (the cache and `/vtour/` rules can be translated). Tell me which panel it is and I'll adapt the config.
 
 ## Step 2: one-time server setup
 
-Replace `YOUR_SITE_USER` with the user that owns `/home/universalholdingspk.com`.
+Replace `YOUR_SITE_USER` with the user that owns `/var/www/html/universalholdingspk.com`.
 
 ```bash
 # Node 22 (skip if `node -v` already shows 20+). Use your distro's official method.
-sudo mkdir -p /home/universalholdingspk.com/{releases,incoming}
-sudo chown -R YOUR_SITE_USER: /home/universalholdingspk.com
+sudo mkdir -p /var/www/html/universalholdingspk.com/{releases,incoming}
+sudo chown -R YOUR_SITE_USER: /var/www/html/universalholdingspk.com
 
 # the service, with CPU/memory limits
 sudo cp uh-website.service /etc/systemd/system/uh-website.service   # edit YOUR_SITE_USER first

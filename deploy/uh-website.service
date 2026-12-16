@@ -1,5 +1,5 @@
 # Install as /etc/systemd/system/uh-website.service  (then: systemctl daemon-reload && systemctl enable --now uh-website)
-# Replace YOUR_SITE_USER with the user that owns /home/universalholdingspk.com (not root).
+# Replace YOUR_SITE_USER with the user that owns /var/www/html/universalholdingspk.com (not root).
 [Unit]
 Description=Universal Holdings website (Next.js)
 After=network.target
@@ -7,7 +7,7 @@ After=network.target
 [Service]
 User=YOUR_SITE_USER
 Group=YOUR_SITE_USER
-WorkingDirectory=/home/universalholdingspk.com/current
+WorkingDirectory=/var/www/html/universalholdingspk.com/current
 Environment=NODE_ENV=production
 Environment=PORT=3100
 Environment=HOSTNAME=127.0.0.1
@@ -30,7 +30,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=read-only
-ReadWritePaths=/home/universalholdingspk.com/releases
+ReadWritePaths=/var/www/html/universalholdingspk.com/releases
 ProtectKernelTunables=true
 ProtectControlGroups=true
 RestrictSUIDSGID=true
