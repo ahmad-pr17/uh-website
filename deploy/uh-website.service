@@ -1,12 +1,12 @@
 # Install as /etc/systemd/system/uh-website.service  (then: systemctl daemon-reload && systemctl enable --now uh-website)
-# Replace YOUR_SITE_USER with the user that owns /var/www/html/universalholdingspk.com (not root).
+# Runs as deployer, the user that owns /var/www/html/universalholdingspk.com (not root).
 [Unit]
 Description=Universal Holdings website (Next.js)
 After=network.target
 
 [Service]
-User=YOUR_SITE_USER
-Group=YOUR_SITE_USER
+User=deployer
+Group=deployer
 WorkingDirectory=/var/www/html/universalholdingspk.com/current
 Environment=NODE_ENV=production
 Environment=PORT=3100
