@@ -13,6 +13,7 @@ export type SocialPost = {
     isVideo: boolean;
     isReel: boolean;
     popupUntil?: string;
+    popupOrder?: number;
 };
 
 type BeholdPost = {

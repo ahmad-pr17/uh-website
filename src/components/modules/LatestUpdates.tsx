@@ -1,5 +1,6 @@
 import { Play } from "lucide-react";
 import LatestPostPopup from "@/components/modules/LatestPostPopup";
+import { AutoPlayVideo } from "@/components/ui/AutoPlayVideo";
 import { Carousel } from "@/components/ui/Carousel";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SOCIAL } from "@/config/social";
@@ -52,15 +53,10 @@ export default async function LatestUpdates() {
                     >
                         <div className="relative h-96 bg-black">
                             {post.videoUrl ? (
-                                // Browsers only allow autoplay when muted; the controls let visitors turn sound on.
-                                <video
+                                <AutoPlayVideo
                                     src={post.videoUrl}
-                                    autoPlay
-                                    muted
-                                    loop
-                                    controls
-                                    playsInline
-                                    aria-label={post.caption.slice(0, 120)}
+                                    poster={post.imageUrl || undefined}
+                                    label={post.caption.slice(0, 120)}
                                     className="h-full w-full object-cover"
                                 />
                             ) : (
