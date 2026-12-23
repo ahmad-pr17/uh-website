@@ -5,15 +5,18 @@ import FeaturedProjects from "@/components/modules/FeaturedProjects";
 import Testimonials from "@/components/modules/Testimonials";
 import VirtualTour from "@/components/modules/VirtualTour";
 import HomePlotFinder from "@/components/modules/HomePlotFinder";
+import CeoSpotlight from "@/components/modules/CeoSpotlight";
 import LatestUpdates from "@/components/modules/LatestUpdates";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-32 pb-32">
+    <div className="flex flex-col gap-16 pb-16 lg:gap-20 lg:pb-20">
       <Hero />
 
       <LatestUpdates />
+
+      <CeoSpotlight />
 
       <section className="container mx-auto px-4 md:px-6 space-y-8">
         <div className="text-center space-y-3">
@@ -33,7 +36,7 @@ export default function Home() {
       <UnionTownOverview />
       <FeaturedProjects />
 
-      <section className="container mx-auto px-4 md:px-6 py-20 bg-secondary/20 rounded-3xl border border-border">
+      <section className="container mx-auto px-4 md:px-6 py-10 lg:py-14 bg-secondary/20 rounded-3xl border border-border">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
             <div className="space-y-4">

@@ -23,7 +23,7 @@ export default function UnionTownOverview() {
     ];
 
     return (
-        <section className="container mx-auto px-4 md:px-6 space-y-24">
+        <section className="container mx-auto px-4 md:px-6 space-y-16 lg:space-y-20">
             {/* Lifestyle intro + stats */}
             <div className="text-center space-y-6">
                 <Eyebrow>Your Dream Lifestyle Awaits</Eyebrow>

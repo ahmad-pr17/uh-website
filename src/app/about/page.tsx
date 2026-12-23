@@ -1,4 +1,5 @@
-import { Trophy, Target, Shield, Users, User } from "lucide-react";
+import Image from "next/image";
+import { Trophy, Target, Shield, Users } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export default function AboutPage() {
@@ -67,16 +68,17 @@ export default function AboutPage() {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center bg-secondary/20 rounded-3xl border border-border p-8 md:p-12">
-                    <div
-                        role="img"
-                        aria-label="Azam Khan, Founder of Universal Holdings"
-                        className="aspect-square rounded-2xl overflow-hidden border border-border bg-secondary flex items-center justify-center"
-                    >
-                        <User className="w-1/3 h-1/3 text-muted-foreground/40" strokeWidth={1} />
-                    </div>
+                    <Image
+                        src="/team/azam-khan.jpg"
+                        alt="Muhammad Azam Khan, CEO of Universal Holdings"
+                        width={1084}
+                        height={1012}
+                        sizes="(min-width: 1024px) 33vw, 100vw"
+                        className="h-auto w-full rounded-2xl border border-border"
+                    />
                     <div className="lg:col-span-2 space-y-4">
                         <Eyebrow>Our Story</Eyebrow>
-                        <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">Meet Azam Khan, Founder</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">Meet Azam Khan, Founder &amp; CEO</h2>
                         <p className="text-muted-foreground leading-relaxed">
                             With over 15 years in Lahore&apos;s real estate market, Azam built Universal Holdings on a simple
                             principle: never recommend a plot he wouldn&apos;t buy for his own family. That standard now guides

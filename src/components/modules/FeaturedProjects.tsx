@@ -40,7 +40,7 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function FeaturedProjects() {
     return (
-        <section className="container mx-auto px-4 md:px-6 space-y-16">
+        <section className="container mx-auto px-4 md:px-6 space-y-8 lg:space-y-10">
             {/* Primary Featured Projects */}
             <div>
                 <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-8">
