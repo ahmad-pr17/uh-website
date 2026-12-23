@@ -38,7 +38,7 @@ export default async function LatestUpdates() {
                 <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">Latest Updates</h2>
             </div>
 
-            {posts.length > 0 && <LatestPostPopup post={posts[0]} />}
+            {posts.length > 0 && <LatestPostPopup posts={posts} />}
 
             {/* One sideways-scrolling row: reels are tall (9:16), other posts 4:5, then Facebook. */}
             <Carousel autoPlay={false}>

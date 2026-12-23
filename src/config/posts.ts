@@ -29,6 +29,7 @@ export const LOCAL_POSTS = [
         imageUrl: "/social/atif-aslam.jpg",
         caption: "The wait is over, Lahore! ATIF ASLAM takes the stage this New Year’s Eve at Union Town.",
         timestamp: "2026-12-10T10:00:00+05:00",
+        popupUntil: "2026-12-31T19:00:00+05:00",
         isVideo: false,
         isReel: false,
     },
