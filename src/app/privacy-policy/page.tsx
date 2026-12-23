@@ -1,4 +1,5 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SOCIAL } from "@/config/social";
 
 export default function PrivacyPolicyPage() {
     return (
@@ -35,6 +36,16 @@ export default function PrivacyPolicyPage() {
                             practices.
                         </p>
                     </section>
+                    {SOCIAL.facebookPageUrl && (
+                        <section className="space-y-3">
+                            <h2 className="text-xl font-bold text-white">Social Media Content</h2>
+                            <p>
+                                Our home page shows our Facebook page using a plugin provided by Facebook. When it
+                                loads, Facebook may set cookies and collect information about your visit under its
+                                own privacy policy.
+                            </p>
+                        </section>
+                    )}
                     <section className="space-y-3">
                         <h2 className="text-xl font-bold text-white">Contact Us</h2>
                         <p>

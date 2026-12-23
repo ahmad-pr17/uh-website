@@ -5,6 +5,7 @@ import FeaturedProjects from "@/components/modules/FeaturedProjects";
 import Testimonials from "@/components/modules/Testimonials";
 import VirtualTour from "@/components/modules/VirtualTour";
 import HomePlotFinder from "@/components/modules/HomePlotFinder";
+import LatestUpdates from "@/components/modules/LatestUpdates";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export default function Home() {
@@ -73,6 +74,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <LatestUpdates />
 
       <Testimonials />
     </div>

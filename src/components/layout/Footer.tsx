@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, MessageCircle, Facebook, Instagram, Twitter } from "lucide-react";
 import { CONTACT, mailHref, telHref, whatsappHref } from "@/config/contact";
+import { SOCIAL } from "@/config/social";
 
 export default function Footer() {
     return (
@@ -23,19 +24,33 @@ export default function Footer() {
                         </p>
                         <div className="flex items-center gap-4">
                             {[
-                                { icon: Facebook, label: "Facebook" },
-                                { icon: Instagram, label: "Instagram" },
-                                { icon: Twitter, label: "Twitter" },
-                            ].map((social) => (
-                                <span
-                                    key={social.label}
-                                    aria-label={`${social.label} (coming soon)`}
-                                    title={`${social.label} — coming soon`}
-                                    className="p-2 bg-background border border-border rounded-lg text-muted-foreground/60 cursor-not-allowed"
-                                >
-                                    <social.icon className="w-5 h-5" />
-                                </span>
-                            ))}
+                                { icon: Facebook, label: "Facebook", href: SOCIAL.facebookPageUrl },
+                                { icon: Instagram, label: "Instagram", href: SOCIAL.instagramUrl },
+                                { icon: Twitter, label: "Twitter", href: "" },
+                            ].map((social) =>
+                                social.href ? (
+                                    <a
+                                        key={social.label}
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={social.label}
+                                        title={social.label}
+                                        className="p-2 bg-background border border-border rounded-lg text-muted-foreground hover:text-primary hover:border-primary transition-colors"
+                                    >
+                                        <social.icon className="w-5 h-5" />
+                                    </a>
+                                ) : (
+                                    <span
+                                        key={social.label}
+                                        aria-label={`${social.label} (coming soon)`}
+                                        title={`${social.label} — coming soon`}
+                                        className="p-2 bg-background border border-border rounded-lg text-muted-foreground/60 cursor-not-allowed"
+                                    >
+                                        <social.icon className="w-5 h-5" />
+                                    </span>
+                                )
+                            )}
                         </div>
                     </div>
 
