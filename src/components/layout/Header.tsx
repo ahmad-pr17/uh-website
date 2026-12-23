@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X, Phone, Mail, MessageCircle } from "lucide-react";
 import { CONTACT, mailHref, telHref, whatsappHref } from "@/config/contact";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import Logo from "@/components/ui/Logo";
 
 const NAV_LINKS = [
     { name: "Home", href: "/" },
@@ -63,18 +63,11 @@ export default function Header() {
             <div className="container mx-auto px-4 md:px-6">
                 <div className="flex items-center justify-between">
                     <Link href="/" className="flex items-center gap-2">
-                        <Image 
-                            src="/logo.png" 
-                            alt="Universal Holdings" 
-                            width={180} 
-                            height={60} 
-                            className="h-12 w-auto object-contain theme-logo"
-                            priority
-                        />
+                        <Logo className="h-12" />
                     </Link>
 
                     {/* Desktop Nav */}
-                    <nav className="hidden md:flex items-center gap-8">
+                    <nav className="hidden lg:flex items-center gap-8">
                         {NAV_LINKS.map((link) => (
                             <Link
                                 key={link.name}
@@ -86,7 +79,7 @@ export default function Header() {
                         ))}
                     </nav>
 
-                    <div className="hidden md:flex items-center gap-4">
+                    <div className="hidden lg:flex items-center gap-4">
                         <ThemeToggle />
                         <Link
                             href={telHref}
@@ -98,9 +91,9 @@ export default function Header() {
                     </div>
 
                     {/* Mobile Menu Toggle */}
-                    <ThemeToggle className="md:hidden ml-auto mr-3" />
+                    <ThemeToggle className="lg:hidden ml-auto mr-3" />
                     <button
-                        className="md:hidden text-white"
+                        className="lg:hidden text-white"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         aria-expanded={isMobileMenuOpen}
                         aria-controls="mobile-nav"
@@ -119,7 +112,7 @@ export default function Header() {
                 inert={!isMobileMenuOpen}
                 aria-hidden={!isMobileMenuOpen}
                 className={cn(
-                    "fixed inset-0 z-40 md:hidden bg-background overflow-y-auto pt-24 transition-transform duration-300 ease-in-out",
+                    "fixed inset-0 z-40 lg:hidden bg-background overflow-y-auto pt-24 transition-transform duration-300 ease-in-out",
                     isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
                 )}
             >

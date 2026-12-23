@@ -50,15 +50,6 @@ html.light .text-primary {
   color: var(--primary-text);
 }
 
-/* The logo artwork is white-only, so it becomes ink in light mode. */
-html.light .theme-logo {
-  filter: brightness(0) !important;
-}
-
-html.light .on-dark .theme-logo {
-  filter: none !important;
-}
-
 /* Photo banners keep a dark overlay with white text in both modes. */
 html.light .on-dark {
   --background: #020617;
@@ -176,4 +167,19 @@ body {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+/* Gold logo. Light backgrounds get a deeper gold so it stays readable. */
+.gold-logo {
+  background: linear-gradient(180deg, #fde68a 0%, #eab308 55%, #ca8a04 100%);
+  -webkit-mask: url("/logo.png") center / contain no-repeat;
+  mask: url("/logo.png") center / contain no-repeat;
+}
+
+html.light .gold-logo {
+  background: linear-gradient(180deg, #a16207 0%, #854d0e 100%);
+}
+
+html.light .on-dark .gold-logo {
+  background: linear-gradient(180deg, #fde68a 0%, #eab308 55%, #ca8a04 100%);
 }

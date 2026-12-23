@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "@/components/ui/Logo";
 import { Phone, Mail, MapPin, MessageCircle, Facebook, Instagram, Twitter } from "lucide-react";
 import { CONTACT, mailHref, telHref, whatsappHref } from "@/config/contact";
 import { SOCIAL } from "@/config/social";
@@ -11,13 +11,7 @@ export default function Footer() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
                     <div className="space-y-6">
                         <div className="flex items-center gap-2 mb-6">
-                            <Image 
-                                src="/logo.png" 
-                                alt="Universal Holdings Logo" 
-                                width={160} 
-                                height={50} 
-                                className="h-10 w-auto object-contain theme-logo brightness-0 invert"
-                            />
+                            <Logo className="h-10" />
                         </div>
                         <p className="text-muted-foreground leading-relaxed">
                             Your trusted partner in premium real estate consultancy. Specializing in Union Town, Pine Residencia and Union Greens in Lahore.
