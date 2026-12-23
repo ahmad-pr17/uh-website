@@ -9,6 +9,7 @@ export type SocialPost = {
     caption: string;
     timestamp: string;
     isVideo: boolean;
+    isReel: boolean;
 };
 
 type BeholdPost = {
@@ -16,6 +17,7 @@ type BeholdPost = {
     permalink: string;
     timestamp: string;
     mediaType: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
+    isReel?: boolean;
     mediaUrl?: string | null;
     thumbnailUrl?: string;
     sizes?: { medium?: { mediaUrl?: string } };
@@ -46,6 +48,7 @@ export async function getInstagramPosts(limit = 6): Promise<SocialPost[]> {
                 caption: post.prunedCaption ?? post.caption ?? "",
                 timestamp: post.timestamp,
                 isVideo: post.mediaType === "VIDEO",
+                isReel: post.isReel === true,
             }))
             .filter((post) => post.imageUrl)
             .slice(0, limit);

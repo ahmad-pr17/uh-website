@@ -1,4 +1,5 @@
 import { Play } from "lucide-react";
+import { Carousel } from "@/components/ui/Carousel";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SOCIAL } from "@/config/social";
 import { getInstagramPosts } from "@/lib/instagram";
@@ -10,13 +11,16 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Karachi",
 });
 
+// Matches the post cards (384px image + caption).
+const CARD_HEIGHT = 468;
+
 // Facebook's Page Plugin. It does not resize after loading, so 340px is used to fit small phones.
 const facebookPluginSrc = (pageUrl: string) =>
     `https://www.facebook.com/plugins/page.php?${new URLSearchParams({
         href: pageUrl,
         tabs: "timeline",
         width: "340",
-        height: "600",
+        height: String(CARD_HEIGHT),
         adapt_container_width: "true",
     })}`;
 
@@ -33,65 +37,64 @@ export default async function LatestUpdates() {
                 <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight">Latest Updates</h2>
             </div>
 
-            <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6">
-                {posts.length > 0 && (
-                    <div className="w-full flex-1 space-y-4">
-                        <ul className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                            {posts.map((post) => (
-                                <li key={post.id}>
-                                    <a
-                                        href={post.permalink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="group block h-full overflow-hidden rounded-2xl border border-border bg-secondary/20 hover:border-primary transition-colors"
-                                    >
-                                        <div className="relative aspect-square">
-                                            {/* eslint-disable-next-line @next/next/no-img-element -- remote feed images */}
-                                            <img
-                                                src={post.imageUrl}
-                                                alt={post.caption.slice(0, 120) || "Instagram post"}
-                                                loading="lazy"
-                                                className="h-full w-full object-cover"
-                                            />
-                                            {post.isVideo && (
-                                                <Play aria-label="Video" className="absolute top-3 right-3 w-5 h-5 text-white drop-shadow" />
-                                            )}
-                                        </div>
-                                        <div className="p-3 space-y-1">
-                                            <p className="text-sm text-muted-foreground line-clamp-2">{post.caption}</p>
-                                            <p className="text-xs text-muted-foreground/60">
-                                                {dateFormat.format(new Date(post.timestamp))}
-                                            </p>
-                                        </div>
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                        {instagramUrl && (
-                            <a
-                                href={instagramUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-block text-primary font-medium underline underline-offset-4"
-                            >
-                                See more on Instagram
-                            </a>
-                        )}
-                    </div>
-                )}
+            {/* One sideways-scrolling row: reels are tall (9:16), other posts 4:5, then Facebook. */}
+            <Carousel autoPlay={false}>
+                {posts.map((post) => (
+                    <a
+                        key={post.id}
+                        data-carousel-item
+                        href={post.permalink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`group shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-secondary/20 hover:border-primary transition-colors first:ml-auto last:mr-auto ${
+                            post.isReel ? "w-[216px]" : "w-[307px]"
+                        }`}
+                    >
+                        <div className="relative h-96">
+                            {/* eslint-disable-next-line @next/next/no-img-element -- remote feed images */}
+                            <img
+                                src={post.imageUrl}
+                                alt={post.caption.slice(0, 120) || "Instagram post"}
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                            />
+                            {post.isVideo && (
+                                <Play aria-label="Video" className="absolute top-3 right-3 w-5 h-5 text-white drop-shadow" />
+                            )}
+                        </div>
+                        <div className="p-3 space-y-1">
+                            <p className="text-sm text-muted-foreground line-clamp-2 min-h-10">{post.caption}</p>
+                            <p className="text-xs text-muted-foreground/60">{dateFormat.format(new Date(post.timestamp))}</p>
+                        </div>
+                    </a>
+                ))}
 
                 {facebookPageUrl && (
                     <iframe
+                        data-carousel-item
                         src={facebookPluginSrc(facebookPageUrl)}
                         title="Universal Holdings on Facebook"
                         width={340}
-                        height={600}
+                        height={CARD_HEIGHT}
                         loading="lazy"
                         allow="encrypted-media; web-share"
-                        className="shrink-0 max-w-full rounded-2xl border border-border bg-white"
+                        className="shrink-0 snap-start max-w-full rounded-2xl border border-border bg-white first:ml-auto last:mr-auto"
                     />
                 )}
-            </div>
+            </Carousel>
+
+            {posts.length > 0 && instagramUrl && (
+                <div className="text-center">
+                    <a
+                        href={instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary font-medium underline underline-offset-4"
+                    >
+                        See more on Instagram
+                    </a>
+                </div>
+            )}
         </section>
     );
 }

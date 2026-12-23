@@ -13,6 +13,8 @@ export default function Home() {
     <div className="flex flex-col gap-32 pb-32">
       <Hero />
 
+      <LatestUpdates />
+
       <section className="container mx-auto px-4 md:px-6 space-y-8">
         <div className="text-center space-y-3">
           <Eyebrow>360° Experience</Eyebrow>
@@ -74,8 +76,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <LatestUpdates />
 
       <Testimonials />
     </div>
