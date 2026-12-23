@@ -52,12 +52,14 @@ export default async function LatestUpdates() {
                     >
                         <div className="relative h-96 bg-black">
                             {post.videoUrl ? (
-                                // "#t=8" makes the browser show a frame before the video is played.
+                                // Browsers only allow autoplay when muted; the controls let visitors turn sound on.
                                 <video
-                                    src={`${post.videoUrl}#t=8`}
+                                    src={post.videoUrl}
+                                    autoPlay
+                                    muted
+                                    loop
                                     controls
                                     playsInline
-                                    preload="metadata"
                                     aria-label={post.caption.slice(0, 120)}
                                     className="h-full w-full object-cover"
                                 />

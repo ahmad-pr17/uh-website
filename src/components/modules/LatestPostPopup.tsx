@@ -44,7 +44,7 @@ export default function LatestPostPopup({ post }: { post: SocialPost }) {
                     <X className="w-5 h-5" />
                 </button>
                 {post.videoUrl ? (
-                    <video src={post.videoUrl} controls playsInline className="w-full max-h-[60dvh] bg-black" />
+                    <video src={post.videoUrl} autoPlay muted loop controls playsInline className="w-full max-h-[60dvh] bg-black" />
                 ) : (
                     // eslint-disable-next-line @next/next/no-img-element -- remote feed images
                     <img src={post.imageUrl} alt="" className="w-full max-h-[60dvh] object-contain bg-black" />
