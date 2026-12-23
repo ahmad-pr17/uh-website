@@ -1,3 +1,4 @@
+import { LOCAL_POSTS } from "@/config/posts";
 import { SOCIAL } from "@/config/social";
 
 // The only file that knows where posts come from. To move to Meta's official API, rewrite
@@ -6,10 +7,12 @@ export type SocialPost = {
     id: string;
     permalink: string;
     imageUrl: string;
+    videoUrl?: string;
     caption: string;
     timestamp: string;
     isVideo: boolean;
     isReel: boolean;
+    popupUntil?: string;
 };
 
 type BeholdPost = {
@@ -26,7 +29,7 @@ type BeholdPost = {
 };
 
 export async function getInstagramPosts(limit = 6): Promise<SocialPost[]> {
-    if (!SOCIAL.beholdFeedId) return [];
+    if (!SOCIAL.beholdFeedId) return LOCAL_POSTS.slice(0, limit);
 
     try {
         // Cached for 6 hours: each uncached request counts against Behold's monthly view limit.
