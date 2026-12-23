@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import TrustedByStrip from "@/components/modules/TrustedByStrip";
+import HeroTeam, { trackDepth, resetDepth } from "@/components/modules/HeroTeam";
 
 const STATS = [
     { value: 15, suffix: "+", label: "Years Experience" },
@@ -27,19 +28,23 @@ export default function Hero() {
     };
 
     return (
-        <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-24 pb-20 overflow-hidden">
+        <section
+            onPointerMove={trackDepth}
+            onPointerLeave={resetDepth}
+            className="relative min-h-[90vh] flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden"
+        >
             {/* Background render + overlay (kept dark in both themes so the image stays crisp) */}
-            <div className="on-dark absolute inset-0 z-0">
+            <div className="on-dark absolute -inset-4 z-0 transition-transform duration-300 ease-out [transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-8px),0)]">
                 <Image
-                    src="/union-town-hero.jpg"
-                    alt="Union Town Lahore render"
+                    src="/hero/union-town-boulevard.jpg"
+                    alt="Union Town main boulevard after rain"
                     fill
                     priority
                     quality={90}
                     sizes="100vw"
                     className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background/90" />
+                <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/65 to-background/95" />
             </div>
 
             <div className="on-dark container mx-auto px-4 md:px-6 relative z-10 text-center">
@@ -48,10 +53,13 @@ export default function Hero() {
                         <Eyebrow className="md:text-base animate-in fade-in slide-in-from-bottom-4 duration-700" as="p">
                             Trusted Real Estate Consultancy
                         </Eyebrow>
-                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-tight animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
-                            No Compromise on Legitimacy. <br />
-                            <span className="text-primary italic">Universal Trust.</span>
+                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-none animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
+                            Universal <span className="text-primary">Holdings</span>
                         </h1>
+                        <p className="text-xl md:text-3xl font-bold text-white">
+                            No Compromise on Legitimacy. <span className="text-primary italic">Universal Trust.</span>
+                        </p>
+                        <HeroTeam />
                         <div className="relative max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-10 duration-700 delay-200">
                             {/* Decorative Pin/Vertical line from image */}
                             <div className="absolute -left-4 md:-left-8 top-0 bottom-0 w-1.5 bg-primary rounded-full hidden md:block" />
